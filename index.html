@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter</title>
+    <style>
+        * {
+            background-color: black;
+            color: white;
+            margin: 25px;
+            font-family: sans-serif;
+            font-size: 20px;
+            padding-bottom: 3px;
+        }
+        button {
+            background-color: white;
+            color: black;
+            width: 150px;
+            height: 40px;
+            margin: 5px;
+            border: none;
+            cursor: pointer;
+        }
+        #cl {
+            border: 1px solid white;
+            background-color: transparent;
+            color: white;
+        }
+        #error {
+            color: red;
+            font-size: 18px;
+            margin-top: 10px;
+        }
+        button:disabled {
+            background-color: gray;
+            color: darkgray;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <h1 style="font-weight: 400; font-size: 70px;">Counter using HTML</h1>
+    <p style="font-size: 30px; font-weight: 300;" id="count">Your current count is : 0</p>
+    <hr style="width: 310px; background-color: white; padding: 0;">
+    <p id="error"></p>
+    <div id="btns">
+        <button id="dec" onclick="decrement()">Decrement</button>
+        <button id="inc" onclick="increment()">Increment</button>
+        <button id="cl" onclick="clearCount()">Clear</button>
+    </div>
+
+    <script>
+        let count = 0;
+        const countDisplay = document.getElementById("count");
+        const errorDisplay = document.getElementById("error");
+        const decBtn = document.getElementById("dec");
+
+        function updateDisplay() {
+            countDisplay.innerText = "Your current count is : " + count;
+            errorDisplay.innerText = (count===0)?"Error : Cannot go below 0":"";
+
+            decBtn.disabled = (count === 0);
+        }
+
+        function increment() {
+            count++;
+            updateDisplay();
+        }
+
+        function decrement() {
+           
+                count--;
+                updateDisplay();
+           
+        }
+
+        function clearCount() {
+            count = 0;
+            updateDisplay();
+        }
+
+        updateDisplay(); 
+    </script>
+</body>
+</html>
